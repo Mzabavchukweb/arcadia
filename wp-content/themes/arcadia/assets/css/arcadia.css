@@ -2100,7 +2100,7 @@ a.added_to_cart { display: none !important; }
 	.pasek-kup__cena .iworks-omnibus, .pasek-kup__cena .cena-od + * { display: none; }
 	.pasek-kup__przycisk { flex: none; min-height: 48px !important; padding: 0 22px !important; border: 0 !important; }
 	.jest-pasek-kup body { padding-bottom: 76px; }
-	.jest-pasek-kup .zgody { bottom: 76px; }
+	.jest-pasek-kup .zgody, .jest-pasek-kup .dodano { bottom: 76px; }
 }
 
 /* ============ Strona marki: nagłówek z obrazem (kampania albo trzy flakony) ============ */

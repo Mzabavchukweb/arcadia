@@ -170,7 +170,6 @@
 		function pokaz(link) {
 			if (link === wskazany) return;
 			var szablon = link && panel.querySelector('template[data-mega-marka="' + link.dataset.marka + '"]');
-			if (link && !szablon) return;
 			if (wskazany) wskazany.classList.remove('jest-wskazana');
 			wskazany = link;
 			if (link) link.classList.add('jest-wskazana');
@@ -436,11 +435,11 @@
  * z produktami. Koszyk gościa trzyma 30 dni wtyczka arcadia-sklep; treść z API koszyka WooCommerce, więc strona z pamięci
  * podręcznej serwera nie pokaże cudzego koszyka. Raz na wizytę, po 2 s; znika samo po 15 s, chyba że ktoś na nim jest. */
 (function () {
-	var okno = document.querySelector('[data-koszyk-czeka]');
-	if (!okno || !window.fetch) return;
-	var PRZERWA = 30 * 60 * 1000, teraz = Date.now(), poprzednio = 0, zegar = null;
+	var PRZERWA = 30 * 60 * 1000, teraz = Date.now(), poprzednio = 0, zegar = null, zamkniete = false;
+	/* odsłona liczy się na każdej stronie, także w koszyku i kasie (tam okienka nie ma) */
 	try { poprzednio = Number(localStorage.getItem('arcadia_ostatnia_odslona')) || 0; localStorage.setItem('arcadia_ostatnia_odslona', String(teraz)); } catch (e) { return; }
-	if (!poprzednio || teraz - poprzednio < PRZERWA) return;
+	var okno = document.querySelector('[data-koszyk-czeka]');
+	if (!okno || !window.fetch || !poprzednio || teraz - poprzednio < PRZERWA) return;
 	var api = (document.querySelector('link[rel="https://api.w.org/"]') || {}).href || '/wp-json/';
 	var tekst = function (html) { return new DOMParser().parseFromString(html, 'text/html').documentElement.textContent; };
 	var produkty = function (n) { return n === 1 ? 'produkt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'produkty' : 'produktów'); };
@@ -449,7 +448,7 @@
 		x[0] = x[0].replace(/\B(?=(\d{3})+(?!\d))/g, t.currency_thousand_separator);
 		return t.currency_prefix + x.join(t.currency_decimal_separator) + t.currency_suffix;
 	}
-	function zamknij() { okno.hidden = true; clearTimeout(zegar); }
+	function zamknij() { zamkniete = true; okno.hidden = true; clearTimeout(zegar); }
 	fetch(api + 'wc/store/v1/cart', { credentials: 'same-origin' })
 		.then(function (r) { return r.ok ? r.json() : null; })
 		.then(function (k) {
@@ -463,7 +462,7 @@
 			});
 			var reszta = k.items.length - 3, t = k.totals;
 			okno.querySelector('[data-koszyk-czeka-suma]').textContent = (reszta > 0 ? 'I jeszcze ' + reszta + ' ' + produkty(reszta) + '. ' : '')
-				+ 'Wartość: ' + kwota(Number(t.total_items) + Number(t.total_items_tax), t);
+				+ 'Wartość: ' + kwota(Number(t.total_items) + Number(t.total_items_tax) - Number(t.total_discount) - Number(t.total_discount_tax), t);
 			setTimeout(function () {
 				var baner = document.getElementById('zgody'); /* baner cookies ma pierwszeństwo: przypomnienie czeka, aż klient go zamknie */
 				if (!baner || baner.hidden) { pokaz(); return; }
@@ -471,7 +470,7 @@
 			}, 2000);
 		})
 		.catch(function () {});
-	function pokaz() { okno.hidden = false; zegar = setTimeout(zamknij, 15000); }
+	function pokaz() { if (zamkniete) return; okno.hidden = false; zegar = setTimeout(zamknij, 15000); }
 	okno.querySelectorAll('[data-koszyk-czeka-zamknij]').forEach(function (z) { z.addEventListener('click', zamknij); });
 	okno.addEventListener('mouseenter', function () { clearTimeout(zegar); });
 	okno.addEventListener('focusin', function () { clearTimeout(zegar); });
