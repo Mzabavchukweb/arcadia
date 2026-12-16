@@ -66,7 +66,6 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 	.przycisk:hover, .button:hover, .single_add_to_cart_button:hover, .wp-element-button:hover, .wc-block-components-button:not(.is-link):hover { background: var(--bordo); color: var(--biel); }
 	.link-podkreslony:hover { background-size: 40% 1px; }
 	.naglowek__menu a:hover, .naglowek__link:hover, .stopka a:hover, .okruszki a:hover, .marki-pas__lista a:hover, .siatka__tytul a:hover { color: var(--szary); }
-	.baner:hover img { transform: scale(1.015); }
 	.wpis__link:hover .wpis__tytul, .woocommerce-MyAccount-navigation a:hover { color: var(--szary); }
 	.woocommerce-pagination a:hover { background: var(--krem); }
 }
@@ -105,24 +104,12 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 }
 @media (max-width: 380px) { .naglowek__logo img { height: 30px; } .naglowek__akcje { gap: 10px; } .naglowek__link { font-size: var(--t-mikro); letter-spacing: .04em; } }
 
-/* Banery kampanii i pokaz slajdów */
-.baner { display: block; overflow: hidden; background: var(--krem); }
-.baner img { width: 100%; aspect-ratio: 1920 / 550; object-fit: cover; transition: transform .6s; }
-.pokaz { position: relative; }
-.pokaz__slajdy { display: grid; }
-.pokaz__slajd { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
-.pokaz__slajd.jest-aktywny { opacity: 1; visibility: visible; }
-.pokaz__kropki { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 6px; }
-.pokaz__kropka { width: 28px; height: 18px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
-.pokaz__kropka::after { content: ""; position: absolute; left: 4px; right: 4px; top: 8px; height: 2px; background: rgba(255, 255, 255, .45); transition: background-color var(--krok); }
-.pokaz__kropka.jest-aktywna::after { background: var(--biel); }
-@media (max-width: 700px) { .baner img { aspect-ratio: 16 / 9; object-position: 70% 50%; } }
 
 /* Siatki produktów od krawędzi do krawędzi */
 .siatka, .marki-pas, .o-salonie { padding: var(--odstep) 0 0; }
 .siatka__tytul { text-align: center; font-size: clamp(14px, 1.3vw, 17px); font-weight: 600; letter-spacing: .1em; margin: 0 0 clamp(24px, 3vw, 40px); padding: 0 var(--bok); }
 .siatka__wiecej { text-align: center; margin: 40px 0 var(--odstep); }
-.siatka + .baner, .marki-pas + .o-salonie { margin-top: 0; }
+.marki-pas + .o-salonie { margin-top: 0; }
 .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 3px; margin: 0; }
 .products::before, .products::after { display: none !important; }
 .products .product { margin: 0 !important; width: auto !important; float: none !important; text-align: center; }
@@ -130,7 +117,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .products .product a.woocommerce-LoopProduct-link { position: relative; isolation: isolate; overflow: hidden; }
 .products .product a.woocommerce-LoopProduct-link::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 4 / 5; background: var(--krem); z-index: -1; }
 .products .product a.woocommerce-LoopProduct-link > img, .products .product a.woocommerce-LoopProduct-link > .woocommerce-placeholder {
-	width: 100%; aspect-ratio: 4 / 5; object-fit: contain; padding: 9%; background: transparent; mix-blend-mode: multiply; margin: 0 0 18px; transition: transform .5s;
+	width: 100%; aspect-ratio: 4 / 5; object-fit: contain; padding: 5%; background: transparent; mix-blend-mode: multiply; margin: 0 0 18px; transition: transform .5s;
 }
 .produkt__marka { display: block; font-size: var(--t-mikro); font-weight: 600; letter-spacing: .1em; margin: 0; padding: 0 12px; }
 .produkt__nazwa { font-size: var(--t-mikro) !important; font-weight: 400; text-transform: uppercase; font-stretch: 125%; letter-spacing: .06em; line-height: 1.5; margin: 3px 0 0 !important; padding: 0 12px !important; }
@@ -326,7 +313,6 @@ textarea { min-height: 140px; }
 }
 :focus-visible { outline-color: var(--granat); }
 .naglowek__menu a[aria-current="page"] { color: var(--granat); }
-.pokaz__kropka.jest-aktywna::after { background: var(--biel); }
 .wc-block-components-text-input.is-active input, .wc-block-components-text-input input:focus { box-shadow: inset 0 0 0 1px var(--granat) !important; }
 
 /* ============ Stopka z newsletterem ============ */
@@ -397,8 +383,6 @@ textarea { min-height: 140px; }
 .products .price { justify-content: flex-start; }
 .products .product a.woocommerce-LoopProduct-link > img { margin-bottom: 16px; }
 .sekcja--sklep > .kontener > .products { margin: 0; }
-.kontener--baner { margin-top: var(--odstep); }
-.baner { display: block; }
 .marki-pas { padding-top: var(--odstep); }
 .marki-pas__lista { max-width: var(--szer); justify-content: flex-start; gap: 12px 28px; }
 .o-salonie { text-align: left; max-width: var(--szer); padding-left: var(--bok); padding-right: var(--bok); }
@@ -426,8 +410,6 @@ textarea { min-height: 140px; }
 .stopka__plamy { display: none; }
 .stopka { background: var(--krem); }
 .stopka__kontakt { margin-top: 0; }
-.pokaz .kontener--baner { max-width: none; padding: 0; margin: 0; }
-.pokaz__slajd { min-width: 0; }
 /* link wtyczki odstąpienia jest na stałe w stopce obok regulaminu, więc jej ruchomej kopii nie pokazujemy */
 #lovely-odst-link { display: none !important; }
 
@@ -453,9 +435,6 @@ p, li, dd, td, .wpis-tresc, .woocommerce-Tabs-panel, .o-salonie p, .stopka__mark
 .link-podkreslony { padding-top: 12px; padding-bottom: 12px; background-position: 0 calc(100% - 9px); }
 .marki-pas__lista a, .stopka__rzad a, .stopka .menu a, .stopka__kontakt a, .okruszki a { display: inline-flex; align-items: center; min-height: 32px; }
 @media (max-width: 700px) { .marki-pas__lista a, .stopka__rzad a, .stopka__kontakt a, .okruszki a { min-height: 44px; } .marki-pas__lista { gap: 0 22px; } .stopka__rzad { gap: 0 16px; } }
-.pokaz__kropka { width: 44px; height: 44px; }
-.pokaz__kropka::after { top: 21px; left: 10px; right: 10px; }
-.pokaz__kropki { bottom: 0; gap: 0; }
 .newsletter__wyslij { min-height: 44px; }
 .woocommerce-pagination a, .woocommerce-pagination span { min-width: 44px; height: 44px; }
 .woocommerce-ordering select { min-height: 44px; }
@@ -613,11 +592,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 1.5
 /* Opis pod galerią, opinie obok: te same kolumny co góra karty */
 .woocommerce-tabs { grid-column: 1 / -1; max-width: none; margin: clamp(56px, 7vw, 112px) 0 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); align-items: start; }
 .woocommerce-Tabs-panel { margin: 0 0 48px; max-width: none; }
-.woocommerce-Tabs-panel--description { grid-column: 1; }
 .woocommerce-Tabs-panel--additional_information { grid-column: 1; }
 .woocommerce-Tabs-panel--reviews { grid-column: 2; grid-row: 1 / span 3; }
 .woocommerce-Tabs-panel h2, #reviews .woocommerce-Reviews-title, #reply-title { text-align: left; text-transform: none; font-stretch: 100%; letter-spacing: -.01em; font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; margin: 0 0 20px; display: block; }
-.woocommerce-Tabs-panel--description > *:not(h2) { max-width: 62ch; }
 #reviews .woocommerce-noreviews { color: var(--czern-jasna); }
 #review_form_wrapper { margin-top: 8px; }
 .comment-reply-title { display: block; font-size: 17px !important; margin: 24px 0 12px !important; }
@@ -820,7 +797,6 @@ table.variations tr { display: block; margin-bottom: 14px; }
 @media (max-width: 1100px) { .naglowek__logo { grid-column: auto !important; grid-area: logo !important; } .szukajka { grid-column: auto !important; grid-area: szukaj !important; } .naglowek__akcje { grid-column: auto !important; grid-area: akcje !important; } .naglowek__menu-przycisk { grid-column: auto !important; grid-area: menu !important; } }
 
 /* ============ Pierwszy ekran bez wyskakujących elementów ============ */
-.baner img, .baner:hover img { transform: none !important; transition: none; }
 /* listy w menu tylko po kliknięciu (bez otwierania po najechaniu) */
 @media (hover: hover) and (pointer: fine) {
 	.ma-podmenu:hover > .podmenu, .ma-podmenu:focus-within > .podmenu { opacity: 0; visibility: hidden; transform: translateY(4px); }
@@ -953,25 +929,6 @@ table.variations tr { display: block; margin-bottom: 14px; }
 }
 @media (max-width: 420px) { .otwarcie__przycisk { padding: 0 26px; } }
 
-/* ============ Kampanie marek: pas przewijany w bok, następna kampania wygląda zza krawędzi ============ */
-.kampanie { padding-top: var(--odstep); overflow: hidden; }
-.kampanie__strzalki { display: flex; gap: 6px; }
-.kampanie__strzalka { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--krem); cursor: pointer; transition: background-color var(--krok), opacity var(--krok); }
-.kampanie__strzalka::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-top: 1.5px solid var(--czern); border-right: 1.5px solid var(--czern); transform: translate(-65%, -50%) rotate(45deg); }
-.kampanie__strzalka--wstecz::before { transform: translate(-35%, -50%) rotate(-135deg); }
-.kampanie__strzalka:disabled { opacity: .35; cursor: default; }
-.kampanie__strzalka:focus-visible { outline: 1.5px solid var(--bordo); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .kampanie__strzalka:not(:disabled):hover { background: var(--krem-ciemny); } }
-.kampanie__tor { --wciecie: max(var(--bok), calc((100vw - var(--szer)) / 2 + var(--bok))); display: grid; grid-auto-flow: column; grid-auto-columns: min(76vw, 1080px); gap: clamp(8px, 1vw, 14px); margin: 0; padding: 0 var(--wciecie) 4px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--wciecie); overscroll-behavior-x: contain; scrollbar-width: none; scroll-behavior: smooth; }
-.kampanie__tor::-webkit-scrollbar { display: none; }
-.kampanie__pozycja { scroll-snap-align: start; min-width: 0; }
-.kampanie__link { display: block; }
-.kampanie__link img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 550; object-fit: cover; background: var(--krem); }
-.kampanie__podpis { display: block; margin-top: 12px; font-size: var(--t-maly); color: var(--czern-jasna); transition: color var(--krok); }
-@media (hover: hover) and (pointer: fine) { .kampanie__link:hover .kampanie__podpis { color: var(--bordo); } }
-@media (max-width: 700px) { .kampanie__tor { grid-auto-columns: 88vw; } .kampanie__link img { aspect-ratio: 16 / 7; } }
-@media (prefers-reduced-motion: reduce) { .kampanie__tor { scroll-behavior: auto; } }
-
 /* ============ Salon od 1992 ============ */
 .salon-blok__rok { margin: 0 0 clamp(12px, 1.6vw, 20px); font-size: clamp(64px, 9vw, 144px); line-height: .84; font-weight: 400; font-stretch: 125%; letter-spacing: -.04em; color: var(--bordo); }
 .salon-blok__opis { margin: 0 0 28px; max-width: 46ch; color: var(--czern-jasna); }
@@ -985,7 +942,6 @@ table.variations tr { display: block; margin-bottom: 14px; }
 @media (min-width: 901px) { .otwarcie { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); } }
 .otwarcie__tytul { font-size: clamp(38px, 4.4vw, 70px); }
 .otwarcie__etykieta { display: flex; flex-wrap: wrap; column-gap: .45em; }
-@media (max-width: 700px) { .kampanie__link img { aspect-ratio: 1920 / 550; } }
 .salon-blok__wnetrze { align-items: center; }
 @media (min-width: 600px) and (max-width: 900px) { .otwarcie__zdjecie { aspect-ratio: 16 / 9; } }
 
@@ -1041,7 +997,6 @@ table.variations tr { display: block; margin-bottom: 14px; }
 .pierwszy__slajd.jest-aktywny { opacity: 1; visibility: visible; }
 .pierwszy__slajd img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 550; object-fit: cover; object-position: var(--kadr, 50%) 50%; }
 .pierwszy__pasek { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-.pierwszy__podpis { font-size: var(--t-maly); color: var(--czern); transition: color var(--krok); }
 .pierwszy__nawigacja { display: flex; align-items: center; gap: 4px; }
 .pierwszy__licznik { margin-right: 12px; font-size: var(--t-mikro); font-weight: 500; font-stretch: 125%; letter-spacing: .08em; color: var(--szary); font-variant-numeric: tabular-nums; }
 .pierwszy__licznik [data-pierwszy-nr] { color: var(--czern); }
@@ -1049,7 +1004,7 @@ table.variations tr { display: block; margin-bottom: 14px; }
 .pierwszy__strzalka::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-top: 1.5px solid var(--czern); border-right: 1.5px solid var(--czern); transform: translate(-65%, -50%) rotate(45deg); }
 .pierwszy__strzalka--wstecz::before { transform: translate(-35%, -50%) rotate(-135deg); }
 .pierwszy__strzalka:focus-visible { outline: 1.5px solid var(--bordo); outline-offset: 0; }
-@media (hover: hover) and (pointer: fine) { .pierwszy__strzalka:hover { background: var(--krem); } .pierwszy__podpis:hover { color: var(--bordo); } }
+@media (hover: hover) and (pointer: fine) { .pierwszy__strzalka:hover { background: var(--krem); } }
 @media (max-width: 700px) { .pierwszy__slajd img { aspect-ratio: 16 / 10; } .pierwszy__pasek { min-height: 56px; } }
 @media (prefers-reduced-motion: reduce) { .pierwszy__slajd { transition: none; } }
 .pierwszy + .siatka { padding-top: clamp(40px, 5vw, 80px); }
@@ -1126,8 +1081,6 @@ table.variations tr { display: block; margin-bottom: 14px; }
 @media (hover: hover) and (pointer: fine) { .wybor-probki:not(:disabled):hover { background: var(--krem); } .wybor-probki:not(:disabled):hover .wybor-probki__akcja { background: var(--czern); color: var(--biel); } .probki-panel__zamknij:hover { background: var(--krem); } }
 @media (prefers-reduced-motion: reduce) { .probki-panel { transition: none; } }
 .miejsce.jest-wybrane .miejsce__tekst { -webkit-line-clamp: 3; }
-.produkt__gratis { display: block; margin-top: 4px; padding: 0 12px; font-size: 12px; letter-spacing: .02em; color: var(--bordo); }
-.produkt__gratis { padding: 0; }
 /* karta produktu bez opinii: opis w jednej kolumnie */
 .woocommerce-tabs { grid-template-columns: minmax(0, 1fr); }
 /* program lojalnościowy zaraz pod pierwszym ekranem */
@@ -1264,10 +1217,10 @@ body { font-stretch: 100%; font-size: 15px; letter-spacing: 0; line-height: 1.6;
 .pasek { font-size: 13px; font-weight: 500; }
 .przycisk-glowny, .single_add_to_cart_button, .kup-probke__przycisk, .zgody__przycisk, .probki-wybor__zapisz, .otwarcie__przycisk, .button, button.button, .wc-block-components-button, .opinie__formularz .form-submit input, .kontakt button, .newsletter__wyslij { font-size: 15px !important; font-weight: 500; }
 .link-podkreslony { font-size: 15px; font-weight: 500; }
-.prezent-probki__opcja span, .miejsce__akcja, .wybor-probki__akcja, .pierwszy__podpis { font-size: 14px; font-weight: 500; }
+.prezent-probki__opcja span, .miejsce__akcja, .wybor-probki__akcja { font-size: 14px; font-weight: 500; }
 .miejsce:not(.jest-wybrane) .miejsce__tekst { font-size: 15px; font-weight: 500; }
 .produkt__nazwa { font-size: 15px !important; }
-.products .price, .produkt__gratis { font-size: 14px; }
+.products .price { font-size: 14px; }
 .okladka__podpis { font-size: 11px; color: var(--szary); }
 /* elementy w środku etykiet dziedziczą wersaliki etykiety */
 :is(.etykieta, .okladka__etykieta, .produkt__marka, .dane-pary dt, .karta-info dt, .stopka__tytul, .filtry__etykieta, .zgody__tytul) * { text-transform: inherit !important; letter-spacing: inherit !important; }
@@ -1280,7 +1233,7 @@ body { font-stretch: 100%; font-size: 15px; letter-spacing: 0; line-height: 1.6;
 .etykieta, .produkt__marka, .okladka__etykieta, .okladka__podpis, .pierwszy__licznik, .dane-pary dt, .karta-info dt, .filtry__etykieta,
 .stopka__tytul, .miejsce__tekst small, .wybor-probki__marka, .szukajka__marka, .szukajka__etykieta, .probki-panel__naglowek, .prezent-probki__glowa span,
 .zgody__tytul, .probki-wybor__etykieta, .etykieta-formularza, .opinia__ocena, .stopka__jezyk-etykieta, .okladka__podpis { font-size: 12px !important; }
-.pierwszy__podpis, .summary a.produkt__marka { display: inline-flex; align-items: center; min-height: 44px; }
+.summary a.produkt__marka { display: inline-flex; align-items: center; min-height: 44px; }
 .tylko-telefon { display: none; } @media (max-width: 600px) { .tylko-telefon { display: inline; } }
 
 /* ============ Telefon: dopracowanie ============ */
@@ -1344,13 +1297,11 @@ body { font-stretch: 100%; font-size: 15px; letter-spacing: 0; line-height: 1.6;
 
 /* ============ Czytelność: większy tekst, lekkie odstępy między literami ============ */
 body { font-size: 16.5px; line-height: 1.65; }
-.okladka__opis, .lojalnosc__kroki li, .salon-blok__opis, .term-description, .woocommerce-Tabs-panel--description, .wpis-tresc, .dobor__opis { font-size: 17px; }
 .produkt__nazwa { font-size: 16px !important; line-height: 1.4; }
-.products .price, .produkt__gratis { font-size: 15px; }
+.products .price { font-size: 15px; }
 .karta-info dd, .dane-pary dd, .argument__tekst, .stopka__kolumna a, .stopka__marka p, .probki-panel__info, .prezent-probki__losowe { font-size: 15.5px; }
 .naglowek .naglowek__menu a, .naglowek .naglowek__menu .ma-podmenu__link, .naglowek .naglowek__menu button, .naglowek__link { font-size: 16px !important; }
 .lojalnosc__kroki li span:not(.lojalnosc__liczba) { font-size: 15.5px; }
-@media (max-width: 700px) { body { font-size: 16px; } .okladka__opis, .lojalnosc__kroki li, .salon-blok__opis, .term-description, .woocommerce-Tabs-panel--description, .wpis-tresc, .dobor__opis { font-size: 16px; } }
 
 /* ============ Logo większe ============ */
 .naglowek__logo img { height: 62px !important; width: auto; }
@@ -1371,7 +1322,6 @@ body { font-size: 16.5px; line-height: 1.65; }
 @media (max-width: 700px) { .products .product a.woocommerce-LoopProduct-link::after { border-width: 40px; border-image-width: 40px; } .woocommerce-product-gallery__image:first-child::after { border-width: 76px; border-image-width: 76px; } }
 /* lupa zasłaniała narożnik ramki; powiększenie działa po kliknięciu w zdjęcie */
 .woocommerce-product-gallery__trigger { display: none !important; }
-@media (max-width: 700px) { .produkt__gratis { font-size: 13.5px; } }
 
 /* ============ Więcej bordo: pasek u góry, główne przyciski ============ */
 .pasek { background: var(--bordo) !important; color: var(--krem); }
@@ -1396,7 +1346,6 @@ body { font-size: 16.5px; line-height: 1.65; }
 @media (hover: hover) and (pointer: fine) { .dobor__opcja:hover input:not(:checked) + span { background: rgba(242, 241, 237, .18) !important; } }
 .dobor__wyniki .products .product, .dobor__wyniki .produkt__nazwa, .dobor__wyniki .price, .dobor__wyniki .price ins { color: var(--krem) !important; }
 .dobor__wyniki .produkt__marka, .dobor__wyniki .price del, .dobor__wyniki .produkt__probka { color: rgba(242, 241, 237, .62) !important; }
-.dobor__wyniki .produkt__gratis { color: #c9cee3; }
 .dobor .products .product a.woocommerce-LoopProduct-link::before { background: var(--krem) !important; }
 .dobor__wiecej .link-podkreslony, .dobor__wyniki .link-podkreslony { color: var(--krem); }
 .dobor__wyniki .produkt__kup { color: var(--krem); }
@@ -1452,7 +1401,7 @@ a.added_to_cart { display: none !important; }
 .dobor__ilustracja { filter: brightness(0) invert(1) !important; opacity: .82 !important; }
 
 /* ============ Kolory wedle sztuki: kontrast i wyraźny stan najechania ============ */
-/* szary drobnego tekstu: 4,2:1 na kremie → 5,35:1 (WCAG AA także na krem-ciemnym 4,75:1) */
+/* szary drobnego tekstu: z 4,2:1 na kremie do 5,35:1 (WCAG AA także na krem-ciemnym 4,75:1) */
 :root { --szary: #67625b; }
 /* najechanie na bordowy przycisk: jaśniejsze bordo zamiast czerni (czerń przy bordo prawie się nie odróżniała) */
 @media (hover: hover) and (pointer: fine) { .przycisk-glowny:hover, .single_add_to_cart_button:hover, .wc-block-cart__submit-button:hover, .wc-block-components-checkout-place-order-button:hover { background: #24327a !important; } }
@@ -1468,8 +1417,6 @@ a.added_to_cart { display: none !important; }
 /* koszyk: prawa kolumna z podsumowaniem nie przykleja się (była wyższa niż ekran telefonu) */
 @media (max-width: 700px) { .wc-block-components-sidebar, .wc-block-cart__sidebar { position: static !important; top: auto !important; } }
 /* opis produktu: wygodna długość wiersza (~65 znaków) */
-.woocommerce-Tabs-panel--description > *:not(h2) { max-width: 64ch !important; }
-.woocommerce-Tabs-panel--description > *:not(h2) { max-width: 36em !important; }
 /* baner cookies na telefonie niższy: przyciski w jednym rzędzie */
 @media (max-width: 600px) {
 	.zgody { padding: 14px 16px 12px; }
@@ -1499,7 +1446,7 @@ a.added_to_cart { display: none !important; }
 .dobor__wyniki .products .product, .dobor__wyniki .produkt__nazwa, .dobor__wyniki .price, .dobor__wyniki .price ins, .dobor__pusto { color: var(--czern) !important; }
 .dobor__wyniki .price ins { color: var(--bordo) !important; }
 .dobor__wyniki .produkt__marka, .dobor__wyniki .price del { color: var(--szary) !important; }
-.dobor__wyniki .produkt__gratis, .dobor__wyniki .produkt__kup { color: var(--bordo) !important; }
+.dobor__wyniki .produkt__kup { color: var(--bordo) !important; }
 .dobor .products .product a.woocommerce-LoopProduct-link::before { background: var(--biel) !important; }
 .dobor__wiecej { text-align: center; }
 .dobor__wiecej .link-podkreslony, .dobor__wyniki .link-podkreslony { color: var(--czern); }
@@ -1522,10 +1469,8 @@ a.added_to_cart { display: none !important; }
 .dobor .products .product a.woocommerce-LoopProduct-link::before { background: var(--krem) !important; }
 
 /* ============ Stonowanie: karta produktu spokojna, jeden akcent (cena promocyjna) ============ */
-.produkt__gratis { color: var(--szary) !important; font-size: 13.5px !important; margin-top: 2px; }
 .produkt__kup { margin-top: 6px; font-size: 14px; color: var(--czern-jasna); text-decoration-color: rgba(22, 22, 21, .35); }
 @media (hover: hover) and (pointer: fine) { .produkt__kup:hover { color: var(--bordo); text-decoration-color: currentColor; } }
-.dobor__wyniki .produkt__gratis { color: var(--szary) !important; }
 .dobor__wyniki .produkt__kup { color: var(--czern-jasna) !important; }
 /* stopka: rysunek ulicy w tle przy dolnej krawędzi, treść nad nim */
 .stopka__jezyk, .stopka__dol { position: relative; z-index: 1; }
@@ -1910,10 +1855,6 @@ a.added_to_cart { display: none !important; }
 	.single-product .summary .produkt__marka { margin-top: 0; padding-top: 0; }
 	/* opis w tych samych kolumnach co góra: tytuł pod zdjęciem, tekst pod opisem produktu */
 	.woocommerce-tabs { display: block !important; margin-top: clamp(64px, 7vw, 112px) !important; }
-	.woocommerce-Tabs-panel--description { display: grid !important; grid-template-columns: minmax(0, min(560px, 48%)) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 112px); align-items: start; margin: 0 !important; }
-	.woocommerce-Tabs-panel--description > h2 { grid-column: 1; margin: 0 !important; }
-	.woocommerce-Tabs-panel--description > *:not(h2) { grid-column: 2; max-width: 580px !important; }
-	.woocommerce-Tabs-panel--description > p { font-size: 17px; line-height: 1.7; margin: 0 0 1em; }
 }
 @media (max-width: 860px) {
 	.karta-info__lista { gap: 16px !important; } .karta-info__lista div { grid-template-columns: minmax(0, 1fr) !important; gap: 2px !important; } .karta-info__lista dt { padding-top: 0 !important; }
@@ -2015,21 +1956,25 @@ a.added_to_cart { display: none !important; }
 @media (max-width: 1100px) { .mega__kafle, .mega__tytul { display: none; } .mega__lista ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ============ Strona główna: Nasze marki = najczęściej kupowane marki z flakonem w ramce + pełna lista od A do Z ============ */
-.marki-kafle { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); list-style: none; margin-bottom: clamp(36px, 4vw, 56px); }
-.marki-kafle a { display: block; }
-.marki-kafle__pole { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--krem); isolation: isolate; }
-.marki-kafle__pole::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-sizing: border-box; border: 40px solid transparent; border-image: var(--ramka, none) 27% / 40px / 0 stretch; }
-.marki-kafle__pole img { width: 100%; height: 100%; object-fit: contain; padding: 16%; mix-blend-mode: multiply; transition: transform .5s; }
-.marki-kafle__nazwa { display: block; margin-top: 14px; font-size: clamp(15px, 1.2vw, 17px); color: var(--czern); transition: color var(--krok); }
-.marki-kafle__ile { display: block; margin-top: 2px; font-size: var(--t-mikro); color: var(--szary); }
-@media (hover: hover) and (pointer: fine) { .marki-kafle a:hover img { transform: scale(1.03); } .marki-kafle a:hover .marki-kafle__nazwa { color: var(--akcent); } }
-.marki-pas__podtytul { margin-bottom: 14px; font-size: var(--t-mikro); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--szary); }
-@media (max-width: 900px) {
-	.marki-kafle { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+/* Nasze marki: trzy duże kafle w rzędzie; kadr kampanii na całe pole, a bez niego trzy najczęściej kupowane flakony w ramce */
+.marki-kafle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); list-style: none; margin-bottom: clamp(36px, 4vw, 56px); }
+.marki-kafle a { display: block; text-decoration: none; color: inherit; }
+.marki-kafle__pole { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--krem); isolation: isolate; }
+.marki-kafle__pole--kampania img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.marki-kafle__pole--flakony { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 2%; padding: 7% 9%; }
+.marki-kafle__pole--flakony::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-sizing: border-box; border: 44px solid transparent; border-image: var(--ramka, none) 27% / 44px / 0 stretch; opacity: .5; }
+.marki-kafle__pole--flakony img { width: 100%; height: auto; mix-blend-mode: multiply; transition: transform .5s; }
+.marki-kafle__pole--flakony img:nth-child(2) { transform: scale(1.15); }
+.marki-kafle__nazwa { display: block; margin-top: 14px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; color: var(--czern); transition: color var(--krok); }
+.marki-kafle__ile { display: block; margin-top: 2px; font-size: 14px; color: var(--szary); }
+@media (hover: hover) and (pointer: fine) { .marki-kafle a:hover .marki-kafle__pole--kampania img { transform: scale(1.03); } .marki-kafle a:hover .marki-kafle__nazwa { color: var(--akcent); } }
+@media (max-width: 700px) {
+	.marki-kafle { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
 	.marki-kafle::-webkit-scrollbar { display: none; }
 	.marki-kafle li { scroll-snap-align: start; }
-	.marki-kafle__pole::after { border-width: 26px; border-image-width: 26px; }
+	.marki-kafle__pole--flakony::after { border-width: 30px; border-image-width: 30px; }
 }
+.marki-pas__podtytul { margin-bottom: 14px; font-size: var(--t-mikro); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--szary); }
 
 /* ============ Powiadomienie o dostępności: w miejscu i w układzie rzędu „Dodaj do koszyka” ============
  * Bez kremowej ramki: krótka informacja, pole e-mail (kremowe jak pole ilości) i czarny przycisk w jednym rzędzie, zgoda drobnym tekstem pod spodem. */
@@ -2129,3 +2074,38 @@ a.added_to_cart { display: none !important; }
 .dodano__dostawa.jest-gotowe .do-darmowej__tekst { color: var(--akcent); }
 .dodano__dostawa .do-darmowej__pasek span { background: var(--akcent); }
 .single_add_to_cart_button.loading { opacity: .6; cursor: progress; }
+
+
+/* ============ Dopracowanie wyglądu 16.12.2026 ============ */
+/* Listy: zdjęcia z kolorowym tłem wypełniają pole karty (bez ramki), packshoty większe w ramce */
+.products .product.produkt--zdjecie a.woocommerce-LoopProduct-link > img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+.products .product.produkt--zdjecie a.woocommerce-LoopProduct-link::after { display: none; }
+/* najniższa cena z 30 dni na listach: wymagana przy promocji, ale cicha */
+.products .price .iworks-omnibus { font-size: 12px; letter-spacing: 0; color: var(--szary); opacity: .8; }
+
+/* Kampanie marek między siatkami: zdjęcie i tekst, strzałki przy tytule */
+.kampanie2 { padding-top: var(--odstep); }
+.kampanie2 .siatka__glowa { display: flex; align-items: center; justify-content: space-between; }
+.kampanie2 .kampania { text-decoration: none; color: inherit; }
+.kampanie2 .kampania .etykieta { color: var(--szary); }
+@media (max-width: 800px) { .kampanie2 .pierwszy__slajdy { padding: 0; } }
+
+/* Karta produktu: lżejsze podkreślenia nut i rodzin, opis w kolumnie zakupu */
+.karta-info__lista a { text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .karta-info__lista a:hover { text-decoration-color: currentColor; } }
+.karta-opis { margin-top: clamp(32px, 3.5vw, 48px); padding-top: clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--linia, #e4e0d8); max-width: 62ch; }
+.karta-opis__tytul { margin: 0 0 14px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.01em; text-transform: none; font-stretch: 100%; }
+.karta-opis p { margin: 0 0 1em; font-size: 16.5px; line-height: 1.7; color: var(--czern-jasna); }
+
+/* Filtry: na komputerze bez zmian, na telefonie przycisk i panel od dołu */
+.filtry__glowa, .filtry-przycisk[hidden] { display: none; }
+@media (max-width: 700px) {
+	.filtry-przycisk { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 16px; padding: 0 18px; border: 1px solid var(--czern); background: transparent; color: var(--czern); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .04em; cursor: pointer; }
+	.filtry-przycisk__ile { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--czern); color: var(--biel, #fff); font-size: 12px; }
+	.filtry.jest-zwiniete:not(.jest-otwarte) { display: none; }
+	.filtry.jest-otwarte { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 82vh; overflow-y: auto; margin: 0; padding: 18px 20px 28px; background: var(--biel, #fff); box-shadow: 0 0 0 100vmax rgba(20, 20, 30, .45); gap: 14px 16px; }
+	.filtry.jest-otwarte .filtry__glowa { display: flex; flex-basis: 100%; align-items: center; justify-content: space-between; }
+	.filtry__tytul { margin: 0; font-size: 18px; font-weight: 500; }
+	.filtry__zamknij { min-height: 44px; padding: 0; border: 0; background: none; color: var(--czern); font: inherit; font-size: 14px; cursor: pointer; }
+	.jest-panel-filtrow body { overflow: hidden; }
+}

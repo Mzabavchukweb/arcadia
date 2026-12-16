@@ -46,30 +46,6 @@
 	});
 })();
 
-/* Pokaz banerów: przenikanie co 6 s, kropki, pauza po najechaniu i gdy karta jest w tle; bez ruchu przy prefers-reduced-motion. */
-(function () {
-	var pokaz = document.querySelector('.pokaz');
-	if (!pokaz) return;
-	var slajdy = pokaz.querySelectorAll('.pokaz__slajd');
-	var kropki = pokaz.querySelectorAll('.pokaz__kropka');
-	if (slajdy.length < 2) return;
-	var teraz = 0, zegar = null;
-	var bezRuchu = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	function pokazSlajd(n) {
-		teraz = (n + slajdy.length) % slajdy.length;
-		slajdy.forEach(function (s, i) { s.classList.toggle('jest-aktywny', i === teraz); });
-		kropki.forEach(function (k, i) { k.classList.toggle('jest-aktywna', i === teraz); k.setAttribute('aria-current', i === teraz ? 'true' : 'false'); });
-	}
-	function start() { if (!bezRuchu && !zegar) zegar = setInterval(function () { pokazSlajd(teraz + 1); }, 6000); }
-	function stop() { clearInterval(zegar); zegar = null; }
-	kropki.forEach(function (k, i) { k.addEventListener('click', function () { stop(); pokazSlajd(i); start(); }); });
-	pokaz.addEventListener('mouseenter', stop);
-	pokaz.addEventListener('mouseleave', start);
-	pokaz.addEventListener('focusin', stop);
-	document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-	start();
-})();
-
 /* Dobierz zapach: zmiana nut albo budżetu podmienia wyniki bez przeładowania strony. */
 (function () {
 	var form = document.querySelector('[data-dobor]');
@@ -232,35 +208,37 @@
 	document.addEventListener('click', function (e) { if (!form.contains(e.target)) schowaj(); });
 })();
 
-/* Filtry na listach: zmiana wartości od razu odświeża listę. */
+/* Filtry na listach: zmiana wartości od razu odświeża listę. Na telefonie formularz chowa się za przyciskiem „Filtry” i wysuwa od dołu. */
 (function () {
 	var f = document.querySelector('[data-filtry]');
 	if (!f) return;
 	f.addEventListener('change', function () { f.submit(); });
-})();
-
-/* Kampanie marek: strzałki przewijają pas o jedną kampanię; wyłączone na początku i końcu. */
-(function () {
-	var tor = document.querySelector('[data-kampanie-tor]');
-	if (!tor) return;
-	var strzalki = document.querySelectorAll('[data-kampanie]');
-	function krok() { var p = tor.querySelector('.kampanie__pozycja'); return p ? p.getBoundingClientRect().width + parseFloat(getComputedStyle(tor).columnGap || 0) : tor.clientWidth; }
-	function stan() {
-		var max = tor.scrollWidth - tor.clientWidth - 2;
-		strzalki.forEach(function (s) { s.disabled = s.getAttribute('data-kampanie') === '-1' ? tor.scrollLeft <= 2 : tor.scrollLeft >= max; });
+	var przycisk = document.querySelector('[data-filtry-otworz]');
+	if (!przycisk) return;
+	var telefon = window.matchMedia('(max-width: 700px)');
+	function ustaw(otwarte) {
+		f.classList.toggle('jest-otwarte', otwarte);
+		przycisk.setAttribute('aria-expanded', otwarte ? 'true' : 'false');
+		document.documentElement.classList.toggle('jest-panel-filtrow', otwarte);
+		if (otwarte) { var pole = f.querySelector('select'); if (pole) pole.focus(); } else przycisk.focus();
 	}
-	strzalki.forEach(function (s) { s.addEventListener('click', function () { tor.scrollBy({ left: krok() * parseInt(s.getAttribute('data-kampanie'), 10) }); }); });
-	tor.addEventListener('scroll', function () { window.requestAnimationFrame(stan); }, { passive: true });
-	window.addEventListener('resize', stan);
-	stan();
+	function tryb() {
+		przycisk.hidden = !telefon.matches;
+		f.classList.toggle('jest-zwiniete', telefon.matches);
+		if (!telefon.matches && f.classList.contains('jest-otwarte')) ustaw(false);
+	}
+	przycisk.addEventListener('click', function () { ustaw(true); });
+	f.querySelector('[data-filtry-zamknij]').addEventListener('click', function () { ustaw(false); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && f.classList.contains('jest-otwarte')) ustaw(false); });
+	telefon.addEventListener('change', tryb);
+	tryb();
 })();
 
-/* Pierwszy ekran: kampanie przenikają co 6 s; strzałki, podpis i licznik; pauza po najechaniu, przy fokusie i w tle; bez ruchu przy prefers-reduced-motion. */
+/* Kampanie marek: przenikanie co 6 s; strzałki i licznik; pauza po najechaniu, przy fokusie i w tle; bez ruchu przy prefers-reduced-motion. */
 (function () {
 	var el = document.querySelector('[data-pierwszy]');
 	if (!el) return;
 	var slajdy = el.querySelectorAll('.pierwszy__slajd');
-	var podpis = el.querySelector('[data-pierwszy-podpis]');
 	var nr = el.querySelector('[data-pierwszy-nr]');
 	if (slajdy.length < 2) return;
 	var teraz = 0, zegar = null, bezRuchu = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -274,7 +252,6 @@
 			if (a) { var img = s.querySelector('img'); if (img) img.loading = 'eager'; }
 		});
 		var s = slajdy[teraz];
-		if (podpis) { podpis.textContent = s.getAttribute('data-podpis'); podpis.href = s.href; }
 		if (nr) nr.textContent = (teraz < 9 ? '0' : '') + (teraz + 1);
 	}
 	function start() { if (!bezRuchu && !zegar) zegar = setInterval(function () { pokaz(teraz + 1); }, 6000); }
